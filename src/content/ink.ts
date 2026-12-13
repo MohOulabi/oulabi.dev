@@ -157,13 +157,13 @@ const aimed = (p: Play) => (p.centerAim >= 0 ? KNOT[p.centerAim] : "");
 const CROSSING = [0, 1] as const;
 
 /**
- * The record says nine of 50+ projects and platforms and site.ts names fifteen (the nine and the also-shipped list): the rest of the
+ * The record says ten of 50+ projects and platforms and site.ts names sixteen (the ten and the also-shipped list): the rest of the
  * galaxy's lit stars are the platforms the site does not name, and they answer the pointer as quietly as they shine.
  */
-const UNNAMED_STARS = 36;
+const UNNAMED_STARS = 35;
 
 /**
- * Fig. 11's platform stars: the nine projects (anchor `star:<slug>`), the also-shipped list (`star:<domain>`) and the
+ * Fig. 11's platform stars: the ten projects (anchor `star:<slug>`), the also-shipped list (`star:<domain>`) and the
  * unnamed ones (`star:unnamed-<i>`), with what the label writes for each: name, sector and his role; `short` (name and
  * sector) on a phone. `named`: it has a place in Work to jump to (an unnamed one jumps to Work's heading).
  */

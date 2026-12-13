@@ -42,7 +42,7 @@ const quick = [
 
 const workLines = projects.map(
   (p) =>
-    `[${p.name}](${p.url}): ${p.line} Sector: ${proof.sector[p.slug]}. His role: ${proof.role[p.slug]}.`,
+    `[${p.name}](${p.url}): ${p.line} Sector: ${proof.sector[p.slug]}. His role: ${proof.role[p.slug]}.${p.source ? ` Source: ${p.source}` : ""}`,
 );
 const moreLines = work.more.map((m) => `[${m.label}](${m.url})`);
 /** llms.txt's link lists (llmstxt.org: an H2 section holds only "- [name](url): notes" items). */

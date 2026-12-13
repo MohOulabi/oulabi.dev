@@ -158,6 +158,18 @@ export function Record() {
                 <span className="plate-line">{p.line}</span>{" "}
                 <span className="plate-role">{proof.role[p.slug]}</span>
               </a>
+              {p.source && (
+                <a
+                  className="plate-source"
+                  href={p.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${p.name}: ${record.work.source}`}
+                >
+                  {record.work.source}
+                  <Arrow />
+                </a>
+              )}
             </li>
           ))}
         </ol>

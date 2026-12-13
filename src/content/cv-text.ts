@@ -105,6 +105,7 @@ export const cvText = {
   selectedProjects: [
     "Events & tourism (Webook): webook.com ticketing platform · riyadhseason.com · tickets.saudiarabiangp.com (Formula 1) · book.visitsaudi.com (Visit Saudi booking) · kafugames.com (esports)",
     "Ventures & startups (BIM Ventures and others): bimventures.com · soum.tech · gosteer.sa · wafrawealth.sa",
+    "Open source (creator): drawsmith.dev (SVG diagram engine for React) · react-brackets.oulabi.dev (tournament brackets for React)",
   ],
   certifications: [
     "Project Management Professional (PMP), Project Management Institute — 2025",
@@ -113,6 +114,7 @@ export const cvText = {
   education:
     "Bachelor of Software Engineering, Applied Science University, Amman, Jordan — 2018, Grade: Excellent",
   openSourceAndSpeaking: [
+    "Creator of Drawsmith (drawsmith.dev), an open-source (MIT) SVG diagram engine for React, in beta: thirteen kinds of diagram from Mermaid or its own JSON, an editor, themes, and export to SVG, PNG and PDF.",
     "Creator of react-brackets (React library) and nextcrazy-cli (Next.js CLI); maintainer of the WooCommerce provider for Next.js Commerce.",
     "Instructor at a Facebook-hosted developer workshop in Riyadh and React workshops at Astro Lab Coworking Space.",
     "Second place, ASU Projects Competition, for a student social network integrated with university systems.",

@@ -117,9 +117,9 @@ function person() {
   };
 }
 
-/** The nine platforms of the record, then the also-shipped ones: each a website his teams built (never his alone). */
+/** The ten platforms of the record, then the also-shipped ones: each a website his teams built (never his alone). */
 function selectedWork() {
-  const nine = projects.map((p) => ({
+  const named = projects.map((p) => ({
     "@type": "WebSite",
     name: p.name,
     url: p.url,
@@ -138,8 +138,8 @@ function selectedWork() {
     "@id": ID.work,
     name: `${site.name}: platforms shipped`,
     description: `${record.work.title.replace(/\.$/, "")}, then ${more.length} more ${record.work.more.toLowerCase()}.`,
-    numberOfItems: nine.length + more.length,
-    itemListElement: [...nine, ...more].map((item, i) => ({
+    numberOfItems: named.length + more.length,
+    itemListElement: [...named, ...more].map((item, i) => ({
       "@type": "ListItem",
       position: i + 1,
       item,

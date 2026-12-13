@@ -2735,17 +2735,6 @@ html.reduce-motion [data-reveal] {
   align-items: start;
 }
 
-.plate-1,
-.plate-5 {
-  grid-column: 1 / span 7;
-}
-
-.plate-2,
-.plate-6 {
-  grid-column: 9 / span 4;
-  margin-top: 22svh;
-}
-
 .plate-3,
 .plate-7 {
   grid-column: 1 / span 5;
@@ -2757,8 +2746,17 @@ html.reduce-motion [data-reveal] {
   grid-column: 7 / span 6;
 }
 
+.plate-1,
+.plate-5,
 .plate-9 {
-  grid-column: 3 / span 8;
+  grid-column: 1 / span 7;
+}
+
+.plate-2,
+.plate-6,
+.plate-10 {
+  grid-column: 9 / span 4;
+  margin-top: 22svh;
 }
 
 .plate-link {
@@ -2902,6 +2900,32 @@ html.reduce-motion [data-reveal] {
   margin-top: 14px;
   font-size: 13px;
   color: var(--gold);
+}
+
+/* open-source work: the code, a second link under the plate's own */
+.plate-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 4px 0;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: var(--dim);
+  transition: color 0.3s var(--ease);
+}
+
+.plate-source .arrow {
+  transition: transform 0.4s var(--ease);
+}
+
+.plate-source:hover,
+.plate-source:focus-visible {
+  color: var(--star);
+}
+
+.plate-source:hover .arrow {
+  transform: translate(2px, -2px);
 }
 
 .more {

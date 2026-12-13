@@ -19,7 +19,8 @@
     "shots": "node scripts/shots.mjs",
     "bake:earth": "node scripts/bake-earth.mjs",
     "bake:stills": "node scripts/bake-stills.mjs",
-    "bake:stars": "node scripts/bake-bsc5.mjs"
+    "bake:stars": "node scripts/bake-bsc5.mjs",
+    "bake:cv": "bun scripts/bake-cv.ts"
   },
   "dependencies": {
     "@pmndrs/detect-gpu": "6.0.29",
@@ -36,6 +37,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.6",
+    "@fontsource/inter": "5.3.1",
+    "@fontsource/source-serif-4": "5.3.2",
     "@types/node": "22.19.0",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",

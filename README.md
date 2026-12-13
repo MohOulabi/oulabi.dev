@@ -194,7 +194,7 @@ src/
                   tier, and small helpers
   content/        site.ts (every fact on the page), ink.ts (the journal), seo.ts, llms.ts, cv-text.ts
   audio/          the synthesized score, its instruments and its QA meter
-scripts/          shots.mjs (visual QA); bake-bsc5.mjs, bake-earth.mjs, bake-stills.mjs (asset bakes)
+scripts/          shots.mjs (visual QA); bake-bsc5.mjs, bake-earth.mjs, bake-stills.mjs, bake-cv.ts (asset bakes)
 data-src/         the Yale Bright Star Catalogue, input of bake:stars
 public/           served as is: data/, benchmarks/, stills/, work/, cv/, me.webp, og.jpg, icons
 docs/             STORY.md (the creative spec) and images/ (the frames on this page)
@@ -249,6 +249,7 @@ It is `bun run build`, never `bun build` (that is Bun's own bundler). `bun run d
 | `bun run shots` | Screenshots of the running site at chosen story times |
 | `bun run bake:stars` | Builds the star data from the Yale Bright Star Catalogue |
 | `bun run bake:earth` | Bakes the Earth's map and the cities' distance to the sea |
+| `bun run bake:cv` | Prints the CV PDF from `src/content/cv-text.ts` |
 | `bun run bake:stills` | Shoots the printed layout's stills of the Earth from the live show |
 
 </details>

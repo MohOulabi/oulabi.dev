@@ -62,6 +62,8 @@ export type Project = {
   domain: string;
   image: string;
   line: string;
+  /** The code, when it is open source. */
+  source?: string;
 };
 
 export type ProjectGroup = { id: string; title: string; projects: Project[] };
@@ -154,12 +156,22 @@ export const work: {
           line: "A Saudi venture studio that builds companies from the ground up with its expertise, resources and network.",
         },
         {
+          slug: "drawsmith",
+          name: "Drawsmith",
+          url: "https://drawsmith.dev/",
+          domain: "drawsmith.dev",
+          image: "/work/drawsmith.webp",
+          line: "An open-source SVG diagram engine for React, in beta: thirteen kinds of diagram a model can write and a person can fix, with an editor you own.",
+          source: "https://github.com/MohOulabi/drawsmith",
+        },
+        {
           slug: "react-brackets",
           name: "React Brackets",
           url: "https://react-brackets.oulabi.dev/",
           domain: "react-brackets.oulabi.dev",
           image: "/work/react-brackets.webp",
           line: "An open-source React library for tournament brackets: elimination, round robin and Swiss, live and swipeable on a phone.",
+          source: "https://github.com/MohOulabi/react-brackets",
         },
       ],
     },
@@ -237,7 +249,7 @@ export const finePrint = {
   ],
   education: "BSc Software Engineering, Applied Science University, Amman, 2018, graded Excellent.",
   openSource:
-    "Creator of react-brackets and nextcrazy-cli; maintainer of the WooCommerce provider for Next.js Commerce.",
+    "Creator of Drawsmith, an open-source SVG diagram engine for React, of react-brackets and of nextcrazy-cli; maintainer of the WooCommerce provider for Next.js Commerce.",
   speaking:
     "Instructor at a Facebook-hosted developer workshop in Riyadh and at React workshops at Astro Lab.",
   languages: "Arabic, native. English, fluent.",
@@ -386,6 +398,7 @@ export const proof = {
     eeaward: "National award",
     dco: "Digital economy",
     bimventures: "Venture studio",
+    drawsmith: "Open source",
     "react-brackets": "Open source",
   } as Record<string, string>,
   /** His role on each platform. */
@@ -398,6 +411,7 @@ export const proof = {
     eeaward: "Tech manager, BIM Ventures",
     dco: "Technical lead, Webook",
     bimventures: "Tech manager, BIM Ventures",
+    drawsmith: "Creator",
     "react-brackets": "Creator",
   } as Record<string, string>,
 };
@@ -742,7 +756,12 @@ export const record = {
       source: "After I led BIM Ventures' move to AI-driven delivery with coding agents.",
     },
   ],
-  work: { label: "Work", title: "Nine of 50+ projects and platforms.", more: "Also shipped" },
+  work: {
+    label: "Work",
+    title: "Ten of 50+ projects and platforms.",
+    more: "Also shipped",
+    source: "Source on GitHub",
+  },
   skills: { label: "Skills", title: "What I work with." },
   experience: {
     label: "Experience",
@@ -827,7 +846,7 @@ export const seo = {
    * When the facts on the page last changed (the JSON-LD dateModified, the sitemap's lastmod). Set it by hand when the
    * content changes, never at build time: a date that moves on every deploy tells search engines nothing.
    */
-  updated: "2026-11-08T21:50:00+03:00",
+  updated: "2026-12-13T06:00:00+03:00",
   /**
    * Who he is in one paragraph, for search and AI answers (the JSON-LD description, llms.txt): career, live, finePrint
    * and the CV summary, said plainly in the third person.

@@ -2,7 +2,7 @@
  * Again (docs/STORY.md fig. 11): the camera pulls back from the world out of the system (poses/finale.ts againPose)
  * until the sun is one star, and the motes light up around it as a galaxy: the Milky Way seen from outside, a barred
  * spiral at three quarters, our system's star out on one of its arms, its core glowing. Fifty-one platform stars light
- * up across it, from our star outward: the fifteen site.ts names (the nine projects and the also-shipped list) and
+ * up across it, from our star outward: the sixteen site.ts names (the ten projects and the also-shipped list) and
  * thirty-six quieter unnamed ones (the record's "50+"). The named ones breathe in the journal's gold and ring as the
  * pointer comes near; hover names one (its card: src/bridges/star-card.ts), a click jumps to it in Work. An unnamed
  * one answers too, as quietly as it shines: it brightens, its card says only that it is one of the 50+ not named
@@ -267,7 +267,7 @@ export class Galaxy implements Figure {
   private jumpIds: string[];
 
   constructor() {
-    // the named platforms first, then the unnamed (ink.ts STARS order: the record names nine of 50+ and lists six
+    // the named platforms first, then the unnamed (ink.ts STARS order: the record names ten of 50+ and lists six
     // more; the rest light too, quieter, so the galaxy holds fifty-something as the line says)
     const n = STARS.length;
     this.local = STAR_HOMES;

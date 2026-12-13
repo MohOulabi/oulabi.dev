@@ -109,7 +109,7 @@ Ink: a dashed tether from the cursor to the flock, `following`; later the tether
 ### Act IV, Again
 
 **Fig. 11, Again (من جديد).** The camera pulls back until the whole system is one star, and fifty-odd others light
-up around it in a galaxy of motes. *Hover* a star to see which platform it is (the nine projects and the also-shipped
+up around it in a galaxy of motes. *Hover* a star to see which platform it is (the ten projects and the also-shipped
 list in `src/content/site.ts`); *click* jumps to it in Work.
 Lines: "Then you do it again." / "ثم تعيدها من جديد." Then "Fifty-something times so far." / "أكثر من خمسين مرة حتى الآن."
 Ink: a circle on your system's star, `this one`; a label on the hovered star (name, sector, role).
