@@ -1,0 +1,105 @@
+/* A little margin drawing. The tip stays registered to the sound control. */
+#sound .soundTip {
+  position: absolute;
+  left: 6%;
+  top: calc(50% + 1.03em);
+  width: clamp(59px, min(5.5vw, 9vh), 92px);
+  overflow: visible;
+  stroke: currentColor;
+  stroke-width: 2.65;
+  stroke-linejoin: round;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px #06172099);
+  transform-origin: 10% 5%;
+}
+.drawing:not(.meadow) #sound .soundTip {
+  color: var(--red);
+  filter: drop-shadow(0 1px 1px #fffce4a6);
+}
+#sound[aria-pressed="true"] .soundTip,
+body:not([data-ready]) #sound .soundTip {
+  display: none;
+}
+#sound .soundTip path {
+  stroke-dasharray: 1.01;
+  stroke-dashoffset: 0;
+}
+#sound .soundTip .echo {
+  stroke-width: 1.2;
+  opacity: 0.54;
+}
+#sound .soundTip .point {
+  stroke-width: 3.25;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #sound[aria-pressed="false"]:has(+ #pause[data-paused="false"]) .soundTip {
+    animation: beckon 8.6s 0.38s infinite both;
+  }
+  #sound[aria-pressed="false"]:has(+ #pause[data-paused="false"]) .soundTip path {
+    animation: tipStroke 8.6s 0.38s infinite both;
+  }
+  #sound[aria-pressed="false"]:has(+ #pause[data-paused="false"]) .soundTip .point {
+    animation-name: tipFinish;
+  }
+}
+@keyframes tipStroke {
+  0% {
+    stroke-dashoffset: 1.01;
+  }
+  8%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes tipFinish {
+  0%,
+  7% {
+    stroke-dashoffset: 1.01;
+  }
+  11%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes beckon {
+  95% {
+    opacity: 0;
+  }
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0);
+  }
+  2%,
+  65% {
+    opacity: 1;
+  }
+  12%,
+  20%,
+  54%,
+  62% {
+    transform: translate(0, 0) rotate(0);
+  }
+  16%,
+  58% {
+    transform: translate(-1.6px, -3px) rotate(-4deg);
+  }
+}
+@media (max-width: 910px) {
+  #sound .soundTip {
+    left: calc(50% - 6px);
+    width: 54px;
+  }
+}
+@media (max-height: 510px) {
+  #sound .soundTip {
+    width: 41px;
+    top: calc(50% + 0.88em);
+  }
+}
+@media (max-aspect-ratio: 21 / 20) {
+  .meadow:not(.following) #sound .soundTip {
+    color: var(--red);
+    filter: none;
+  }
+}

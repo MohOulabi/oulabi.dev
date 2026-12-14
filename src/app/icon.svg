@@ -1,6 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#101A35"/>
-  <circle cx="32" cy="32" r="13" fill="#E8955A" opacity="0.18"/>
-  <circle cx="32" cy="32" r="7" fill="#FBEFD9" opacity="0.35"/>
-  <circle cx="32" cy="32" r="4" fill="#FBEFD9"/>
+  <title>Mohammad AlOulabi</title>
+  <defs>
+    <linearGradient id="ink" x2=".35" y2="1">
+      <stop stop-color="#1c5261"/>
+      <stop offset="1" stop-color="#09283a"/>
+    </linearGradient>
+    <linearGradient id="paper">
+      <stop stop-color="#fff9dd"/>
+      <stop offset=".42" stop-color="#ffecbf"/>
+      <stop offset=".5" stop-color="#e4a955"/>
+      <stop offset=".61" stop-color="#ffe5a6"/>
+      <stop offset="1" stop-color="#fff4d0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#ink)"/>
+  <g id="book">
+    <path fill="#eeb052" d="M6 16L11 18V42Q23 41 32 47Q20 44 6 48ZM58 16L53 18V42Q41 41 32 47Q44 44 58 48Z"/>
+    <path fill="url(#paper)" d="M10 11C20 12 26 17 32 26C38 17 44 12 54 11V40Q48 39 43 41V26Q37 32 32 42Q27 32 21 26V41Q16 39 10 40Z"/>
+    <path fill="#fc4828" d="M28 41L32 46L36 41V57L32 54L28 57Z"/>
+  </g>
 </svg>

@@ -1,0 +1,195 @@
+#routes .nib {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#long {
+  stroke: #11344d;
+}
+#casting,
+#under {
+  stroke: #fff7d9;
+}
+#casting {
+  filter: drop-shadow(0px 2px 1px #33241388);
+}
+#pacing {
+  stroke: var(--blue);
+}
+#trail {
+  stroke: #cc301d;
+}
+#tread {
+  stroke: #ffdf74;
+}
+#tip {
+  filter: drop-shadow(3px 5px 3px #18223570);
+}
+#routes text {
+  font:
+    italic 400 19px Field,
+    Georgia,
+    serif;
+  fill: #122e46;
+  stroke: #fff8e6;
+  stroke-width: 4.6;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  letter-spacing: -0.5px;
+}
+#sketchpad {
+  position: absolute;
+  touch-action: none;
+  cursor: crosshair;
+  pointer-events: auto;
+}
+#tools em,
+#comparison {
+  display: block;
+}
+#comparison {
+  font-weight: 400;
+  margin-top: 0.55em;
+}
+#tools .actions {
+  margin-top: 0.62rem;
+  color: var(--red);
+}
+#tools .actions button {
+  gap: 0.35em;
+}
+#tools .history {
+  border-top: 1px solid #102f483d;
+  font-weight: 400;
+  font-size: 0.95em;
+}
+#tools .history button {
+  min-width: 0;
+}
+#tools [aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+#tools {
+  bottom: 15%;
+  text-shadow:
+    0 0 5px #fffdf3,
+    0 0 9px #fffdf3;
+}
+#tools em {
+  font-size: clamp(24px, 2.25vw, 46px);
+}
+#tools a {
+  min-height: 36px;
+}
+@media (max-aspect-ratio: 21 / 20) {
+  #tools {
+    bottom: 10.7%;
+    width: calc(100% - 2 * var(--pad));
+    text-align: center;
+  }
+  #tools .actions,
+  #tools .history {
+    justify-content: center;
+    gap: 1.7em;
+  }
+  #tools .history {
+    width: fit-content;
+    margin: auto;
+  }
+  #tools em {
+    font-size: clamp(23px, 5.7vw, 34px);
+  }
+  #tools .actions {
+    margin-top: 0.26rem;
+  }
+}
+@media (max-height: 760px) {
+  #tools a,
+  #tools button {
+    min-height: 34px;
+  }
+  #tools .actions {
+    margin-top: 0.18rem;
+  }
+  #comparison {
+    margin-top: 0.3em;
+  }
+}
+@media (max-aspect-ratio: 21 / 20) and (max-height: 750px) {
+  #tools {
+    bottom: 10%;
+    font-size: 13px;
+  }
+  #tools a,
+  #tools button {
+    min-height: 32px;
+  }
+  #tools em {
+    font-size: 21px;
+  }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 21 / 20) {
+  #tools {
+    bottom: 14%;
+    font-size: 12px;
+  }
+  #tools a,
+  #tools button {
+    min-height: 29px;
+  }
+  #tools em {
+    font-size: 19px;
+  }
+  #tools div {
+    gap: 1em;
+  }
+}
+#grip span {
+  opacity: var(--pin, 1);
+}
+@media (max-height: 630px) and (max-aspect-ratio: 21 / 20) {
+  header {
+    padding-top: 10px;
+    row-gap: 0;
+  }
+  header .quick a {
+    min-height: 36px;
+  }
+  #bothLine {
+    top: 17%;
+  }
+  footer {
+    padding-block: 8px;
+  }
+  #tools a,
+  #tools button {
+    min-height: 30px;
+  }
+}
+@media (min-aspect-ratio: 21 / 20) and (max-aspect-ratio: 13 / 10) {
+  #tools {
+    bottom: 13%;
+  }
+  #tools em {
+    font-size: 22px;
+  }
+  #tools button,
+  #tools a {
+    min-height: 34px;
+  }
+  #tools {
+    font-size: 13px;
+  }
+  #bothLine p {
+    margin-top: 0.5em;
+    font-size: 14px;
+  }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 21 / 20) {
+  #bothLine p {
+    margin-top: 0.52em;
+  }
+  #tools em {
+    font-size: 18px;
+  }
+}

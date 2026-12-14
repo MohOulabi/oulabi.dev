@@ -1,7 +1,7 @@
 {
   "name": "oulabi.dev",
   "version": "0.1.0",
-  "description": "Gravity, the portfolio show at oulabi.dev.",
+  "description": "The Watermill, Mohammad AlOulabi’s portfolio.",
   "license": "MIT",
   "author": "Mohammad AlOulabi (https://oulabi.dev)",
   "homepage": "https://oulabi.dev",
@@ -16,21 +16,17 @@
     "lint": "biome check",
     "lint:fix": "biome check --write",
     "format": "biome format --write",
-    "shots": "node scripts/shots.mjs",
-    "bake:earth": "node scripts/bake-earth.mjs",
-    "bake:stills": "node scripts/bake-stills.mjs",
-    "bake:stars": "node scripts/bake-bsc5.mjs",
-    "bake:cv": "bun scripts/bake-cv.ts"
+    "bake:cv": "bun scripts/bake-cv.ts",
+    "bake:icons": "bun scripts/bake-icons.ts",
+    "test": "bun test tests",
+    "test:workshop": "bun scripts/check-workshop.ts"
   },
   "dependencies": {
-    "@pmndrs/detect-gpu": "6.0.29",
+    "@drawsmith/core": "0.4.3",
     "@react-three/fiber": "9.8.2",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.0",
-    "gsap": "3.15.1",
-    "lenis": "1.3.27",
     "next": "16.4.5",
-    "postprocessing": "6.39.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "three": "0.187.0"
@@ -39,14 +35,13 @@
     "@biomejs/biome": "2.6.6",
     "@fontsource/inter": "5.3.1",
     "@fontsource/source-serif-4": "5.3.2",
+    "@types/bun": "1.4.5",
     "@types/node": "22.19.0",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "@types/three": "0.187.0",
     "playwright": "1.65.0",
-    "topojson-client": "3.1.0",
-    "typescript": "6.0.3",
-    "world-atlas": "2.0.2"
+    "typescript": "6.0.3"
   },
   "trustedDependencies": []
 }

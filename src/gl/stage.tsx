@@ -1,64 +1,81 @@
 "use client";
 
-// The show (docs/STORY.md, src/lib/journey.ts): one Canvas, frameloop "never" driven by the clock (setRender +
-// advance), DPR by tier (≤ 2 desktop, ≤ 1.25 on phones), every program compiled before the reveal, QA stats on
-// window.__glStats. The core show owns the camera; the world module (figs 8-11) draws into the same scene with it.
-import { advance, Canvas } from "@react-three/fiber";
-import { useCallback, useLayoutEffect } from "react";
-import { setRender, wake } from "@/lib/clock";
-import type { GLTier } from "@/lib/tier";
-import Effects from "./post/effects";
-import { shared } from "./shared";
-import Show from "./show/show";
-import World from "./world";
+import { createRoot, useFrame, useThree } from "@react-three/fiber";
+import { useEffect, useRef } from "react";
+import { mountExperience } from "@/bridges/experience";
+import type { StoryControls } from "@/bridges/workshop";
 
-function Director() {
-  useLayoutEffect(() => {
-    setRender((t) => advance(t));
-    return () => setRender(null);
-  }, []);
+type StageProps = Pick<StoryControls, "showPanel">;
+
+function fallback(error: unknown) {
+  document.body.classList.add("fallback");
+  console.error("Could not load the watermill", error);
+}
+
+function Director({ showPanel }: StageProps) {
+  const gl = useThree((state) => state.gl);
+  const invalidate = useThree((state) => state.invalidate);
+  const draw = useRef<((time: number) => void) | null>(null);
+  // A positive priority keeps Fiber from clearing the final paper pass.
+  useFrame(() => draw.current?.(performance.now()), 1);
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    async function start() {
+      await document.fonts.ready;
+      if (signal.aborted) return;
+      const render = await mountExperience(gl, { signal, showPanel }, invalidate);
+      if (!signal.aborted && render) {
+        draw.current = render;
+        invalidate();
+      }
+    }
+    start().catch((error) => {
+      if (!signal.aborted) {
+        controller.abort();
+        fallback(error);
+      }
+    });
+    return () => {
+      draw.current = null;
+      controller.abort();
+    };
+  }, [gl, invalidate, showPanel]);
   return null;
 }
 
-const DPR_CAP: Record<GLTier, number> = { high: 2, medium: 1.5, low: 1.25 };
-
-function pickDpr(tier: GLTier) {
-  const coarse = typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches;
-  const cap = coarse ? Math.min(1.25, DPR_CAP[tier]) : DPR_CAP[tier];
-  const d = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
-  return Math.min(cap, Math.max(1, d));
-}
-
-export default function Stage({ tier }: { tier: GLTier }) {
-  shared.tier = tier;
-  const onReady = useCallback(() => {
-    // one real frame, then reveal
-    advance(performance.now());
-    shared.ready = true;
-    wake(1200);
-    requestAnimationFrame(() => document.documentElement.classList.add("gl-ready"));
-  }, []);
-  return (
-    <Canvas
-      className="gl-canvas"
-      frameloop="never"
-      dpr={pickDpr(tier)}
-      gl={{
-        antialias: false,
-        alpha: false,
-        stencil: false,
-        powerPreference: "high-performance",
-        preserveDrawingBuffer: false,
-      }}
-      camera={{ fov: 50, near: 0.1, far: 2000, position: [0, 0, 10] }}
-      style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none" }}
-      aria-hidden="true"
-    >
-      <color attach="background" args={["#06070B"]} />
-      <Director />
-      <Show tier={tier} onReady={onReady} />
-      <World tier={tier} />
-      <Effects tier={tier} />
-    </Canvas>
-  );
+export default function Stage({ showPanel }: StageProps) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const node = canvas.current;
+    if (!node) return;
+    const options = {
+      alpha: false,
+      antialias: false,
+      powerPreference: "high-performance",
+    } as const;
+    if (!node.getContext("webgl2", options)) {
+      document.body.classList.add("fallback");
+      return;
+    }
+    // Delay allocation until React has settled the mount in strict mode.
+    let release: (() => void) | undefined;
+    let disposed = false;
+    const frame = requestAnimationFrame(async () => {
+      try {
+        const root = createRoot(node);
+        release = () => root.unmount();
+        await root.configure({ frameloop: "demand", flat: true, gl: options });
+        if (!disposed) root.render(<Director showPanel={showPanel} />);
+      } catch (error) {
+        if (!disposed) fallback(error);
+      }
+    });
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(frame);
+      release?.();
+    };
+  }, [showPanel]);
+  return <canvas ref={canvas} aria-label="Illustrated watermill and sketchbook" />;
 }

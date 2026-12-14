@@ -1,0 +1,224 @@
+/* The miniature theatre shares the workbench and two real paper leaves. */
+#unfold:not([hidden]) {
+  position: absolute;
+  left: 50%;
+  bottom: 43%;
+  transform: translateX(-50%);
+  color: white;
+  font:
+    italic 400 clamp(18px, 2.95vh, 32px) / 1.2 Field,
+    serif;
+  text-shadow:
+    0 2px 3px #1e1110,
+    0 0 14px #271202,
+    0 1px 18px #251102;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#unfold::before,
+#unfold::after {
+  content: "✦";
+  padding: 0 0.7em;
+  font:
+    400 0.61em Field,
+    serif;
+  vertical-align: 0.15em;
+  color: #ffdf84;
+}
+.clean #unfold,
+.clean #foldout,
+.performing footer,
+#foldout [hidden] {
+  display: none;
+}
+#foldout {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#foldout :is(a, button) {
+  pointer-events: auto;
+}
+#leaves {
+  position: absolute;
+  inset: 55% 0 13%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  color: #2c2019;
+  text-align: center;
+  width: min(133dvh, 104vw);
+  margin: auto;
+}
+#leaves > div {
+  padding: 0 9%;
+  position: relative;
+}
+#playTitle {
+  font: italic 400 clamp(26px, 5.4dvh, 66px) / 1.09 var(--type);
+  letter-spacing: -0.053em;
+  color: #1e3240;
+  outline: none;
+  margin: 0 auto 0.27em;
+}
+#choice {
+  font:
+    400 clamp(14px, 2.2dvh, 24px) / 1.36 Note,
+    sans-serif;
+  margin: auto;
+  max-width: 36ch;
+  text-wrap: balance;
+}
+#answer {
+  font: italic 400 clamp(19px, 3.32dvh, 38px) / 1.2 var(--type);
+  letter-spacing: -0.036em;
+  text-wrap: balance;
+}
+#folioAction > div {
+  display: flex;
+  justify-content: center;
+  gap: 1.8em;
+  margin-top: 0.3em;
+}
+#folioAction button {
+  font-size: clamp(15px, 2.38dvh, 25px);
+  color: #92260e;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.38em;
+}
+#folioAction button:hover {
+  text-decoration-thickness: 2px;
+}
+#folioAction button[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: progress;
+}
+#foldout[data-scene="react-brackets"] #folioAction button[data-team]::before {
+  content: "";
+  width: 0.72em;
+  height: 1.1em;
+  background: #aa2e1b;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+}
+#foldout[data-scene="react-brackets"] #folioAction button[data-team="1"]::before {
+  background: #254997;
+}
+#foldout[data-scene="react-brackets"] #folioAction button[data-team="2"]::before {
+  background: #236246;
+}
+#foldout[data-scene="react-brackets"] #folioAction button[data-team="3"]::before {
+  background: #79326b;
+}
+#paperNav {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0.5vh var(--pad) max(1.15dvh, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  background: linear-gradient(transparent, #0c1625a3);
+  text-shadow: 0 1px 6px #1c0c05;
+}
+#paperNav > * {
+  justify-self: center;
+}
+#paperNav button:first-child {
+  justify-self: start;
+}
+#paperNav button:last-child {
+  justify-self: end;
+}
+#paperNav button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.36em;
+}
+#library #contents:not(.compact) a.signed::after {
+  content: "✧";
+  font:
+    italic 400 min(3vh, 2vw) Field,
+    serif;
+  color: #b22c0a;
+  position: absolute;
+  right: 0.2em;
+  top: 0.4em;
+}
+@media (max-aspect-ratio: 11 / 10), (max-width: 740px) {
+  #unfold:not([hidden]) {
+    bottom: 48%;
+  }
+  #leaves {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2vh;
+    width: 100%;
+    inset: 48% 0 max(9%, 52px);
+    background: linear-gradient(0deg, #f4e4c7 0%, #fff3dc 44%, #ffefd3 87%, #e1b889 100%);
+    clip-path: polygon(
+      0 2%,
+      26% 1%,
+      42% 1.5%,
+      50% 2.1%,
+      74% .5%,
+      100% 1%,
+      100% 99%,
+      55% 99.7%,
+      35% 99%,
+      0 100%
+    );
+  }
+  #leaves > div {
+    padding: 0 5%;
+  }
+  #playTitle {
+    font-size: min(9.1vw, 5.3dvh);
+  }
+  #choice {
+    font-size: clamp(13px, min(4vw, 2.3dvh), 20px);
+  }
+  #answer {
+    font-size: clamp(17px, min(5.2vw, 3dvh), 28px);
+  }
+  #folioAction button {
+    font-size: clamp(14px, min(4.4vw, 2.3dvh), 20px);
+  }
+  #paperNav {
+    font-size: clamp(11px, 3.1vw, 16px);
+    padding: 0 3vw 1dvh;
+  }
+  #paperNav > * {
+    white-space: nowrap;
+  }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 11 / 10) {
+  #leaves {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    clip-path: none;
+    gap: 0;
+    inset: 53% 0 12%;
+    background: linear-gradient(90deg, #ffefd6cd, #fcebd1 22%, #fff1d7 75%, #ffefd6cd);
+    width: 100%;
+  }
+  #leaves > div {
+    padding: 0 3%;
+  }
+  #playTitle {
+    font-size: min(6.5dvh, 30px);
+    margin-bottom: 0.08em;
+  }
+  #choice {
+    font-size: min(3.52dvh, 15px);
+    line-height: 1.2;
+  }
+  #answer {
+    font-size: min(4.65dvh, 21px);
+  }
+  #folioAction button {
+    font-size: 14px;
+  }
+  #paperNav {
+    font-size: 13px;
+    padding-bottom: 0;
+  }
+}

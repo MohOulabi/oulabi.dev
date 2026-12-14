@@ -29,6 +29,8 @@ jobs:
       - name: Typecheck
         run: bun run typecheck
 
-      # The static export (next build); it fetches the Google Fonts for next/font
+      - name: Unit tests
+        run: bun test tests
+
       - name: Build
         run: bun run build

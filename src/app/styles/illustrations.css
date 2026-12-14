@@ -1,0 +1,52 @@
+.ink-study {
+  width: min(100%, 37dvh);
+  height: clamp(44px, 8.7dvh, 94px);
+  margin: 0 auto 0.2em;
+  display: block;
+  color: #423327;
+}
+.ink-study + #answer {
+  font-size: clamp(16px, 2.7dvh, 29px);
+}
+.ink-study ~ div {
+  margin-top: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .route-stroke path:first-child {
+    stroke-dasharray: 1;
+    animation: retrace 0.6s ease-out;
+  }
+}
+@keyframes retrace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@media (max-height: 680px) {
+  .ink-study {
+    height: 6.3dvh;
+  }
+  #leaves:has(.ink-study) {
+    gap: 0.7dvh;
+  }
+}
+@media (max-height: 480px) {
+  .ink-study + #answer {
+    font-size: 14px;
+  }
+  #folioAction:has(.ink-study) > div {
+    margin-top: 0;
+  }
+}
+.nf {
+  padding: 20vh var(--pad);
+  text-align: center;
+}
+.nf-title {
+  margin: 2rem 0;
+  font-size: clamp(40px, 8vw, 110px);
+}
+.nf a {
+  color: var(--red);
+  text-decoration: underline;
+}
