@@ -187,6 +187,7 @@ export function finish(gl: T.WebGLRenderer, rotor: T.Group, tex: Textures, silk:
      float tide=pos.x+.20*pos.y+.091*noise2(pos*8.)+.026*noise2(pos*43.)+.021*grain+ink*1.57-1.36;
      float wet=smoothstep(-.05,.17,tide);
      vec2 q=screen-focal;
+     q.x*=aspect*size.y/size.x;
      vec2 scale=q/vec2(radius);
      float e=length(scale);
      float lines=min(abs(e-1.077),abs(e-1.24));
@@ -278,7 +279,6 @@ export function finish(gl: T.WebGLRenderer, rotor: T.Group, tex: Textures, silk:
     resize(w: number, h: number, samples: number) {
       draft.samples = samples === 0 ? 2 : 4;
       draft.setSize(w, h);
-      u.aspect.value = w / h;
       target.samples = samples;
       target.setSize(w, h);
       u.size.value.set(w, h);
@@ -297,6 +297,7 @@ export function finish(gl: T.WebGLRenderer, rotor: T.Group, tex: Textures, silk:
       reduced: boolean,
       paused: boolean,
     ) {
+      u.aspect.value = w / h;
       const hub = map.position(at, time, w, h, reduced, paused);
       if (at > 2.18 && at < 6.32) mill.render(time);
       if (at > 1.32 && at < 2.58) {
