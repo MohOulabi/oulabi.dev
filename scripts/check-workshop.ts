@@ -4,6 +4,40 @@ import { sketches } from "../src/content/sketches";
 
 const address = process.env.PREVIEW_URL ?? "http://127.0.0.1:3897";
 
+async function checkToolbar(page: Page) {
+  await page.goto(address);
+  await page.waitForSelector("body[data-ready]");
+  const result = await page.evaluate(async () => {
+    const story = document.getElementById("story");
+    const canvas = document.querySelector("canvas");
+    if (!story || !canvas) throw new Error("Missing story canvas");
+    // Playwright's mobile viewport has no sliding address bar. Vary just the visible
+    // height, keeping the same screen, to exercise ResizeObserver while scrolling.
+    const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    const range = story.offsetHeight - canvas.clientHeight;
+    const height = canvas.clientHeight;
+    let clears = 0;
+    const observer = new MutationObserver((changes) => {
+      clears += changes.length;
+    });
+    observer.observe(canvas, { attributeFilter: ["width", "height"] });
+    const heights = [];
+    for (const inset of [62, 32, 0, 35, 62, 0]) {
+      story.style.setProperty("--viewer-height", `${height - inset}px`);
+      scrollTo(0, 120 - inset);
+      await frame();
+      await frame();
+      heights.push(
+        canvas.clientHeight === height - inset &&
+          story.offsetHeight - canvas.clientHeight === range,
+      );
+    }
+    observer.disconnect();
+    return { clears, tracksToolbar: heights.every(Boolean) };
+  });
+  assert.deepEqual(result, { clears: 0, tracksToolbar: true });
+}
+
 async function openSketch(page: Page, index: number) {
   const sketch = sketches[index];
   await page.locator(`#contents a[href="#${sketch.id}"]`).click();
@@ -73,6 +107,7 @@ try {
       isMobile: mobile,
       reducedMotion: mobile ? "reduce" : "no-preference",
     });
+    if (mobile) await checkToolbar(page);
     await check(page);
     await page.close();
     console.log(`Workshop interactions passed at ${viewport.width}×${viewport.height}`);

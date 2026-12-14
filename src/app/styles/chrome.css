@@ -1,14 +1,17 @@
 #story {
-  height: 948svh;
+  /* The sticky viewer changes height with the toolbar. Its scroll range stays fixed. */
+  --viewer-height: 100dvh;
+  height: calc(848svh + var(--viewer-height));
   --shade: white;
 }
 #show {
   position: absolute;
   inset: 0;
+  height: 100lvh;
   pointer-events: none;
 }
 #viewer {
-  height: 100dvh;
+  height: var(--viewer-height);
   position: sticky;
   top: 0;
   isolation: isolate;

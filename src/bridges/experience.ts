@@ -21,6 +21,7 @@ export async function mountExperience(
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
   const viewer = $("#viewer"),
+    surface = $("#show"),
     story = $("#story");
   const distance = () => Math.max(1, story.offsetHeight - viewer.offsetHeight);
   const { ratioAt, progressAt } = journey(direct);
@@ -36,6 +37,8 @@ export async function mountExperience(
     ready = false;
   let w: number,
     h: number,
+    surfaceHeight: number,
+    layoutPending = true,
     ratio: number,
     at = 0,
     goal = 0,
@@ -95,23 +98,36 @@ export async function mountExperience(
   }
   let arrive: number | null = null,
     greet = -30;
-  function resize() {
+  function measure() {
+    layoutPending = false;
+    const width = viewer.clientWidth;
+    const height = viewer.clientHeight;
+    const fullHeight = surface.clientHeight;
+    if (!width || !height || !fullHeight) return;
     const turned =
       w !== undefined &&
-      (w !== viewer.clientWidth || h !== viewer.clientHeight) &&
+      (w !== width || surfaceHeight !== fullHeight) &&
       goal > 0 &&
       (goal < last || document.body.classList.contains("performing"));
-    w = viewer.clientWidth;
-    h = viewer.clientHeight;
+    w = width;
+    h = height;
+    surfaceHeight = fullHeight;
     ratio = w / h;
-    world.resize(w, h);
+    world.resize(w, h, surfaceHeight);
     if (turned) scrollTo({ top: distance() * ratioAt(goal), behavior: "instant" });
-    scroll();
+    goal = progressAt(scrollY / distance());
+  }
+  function resize() {
+    // Assigning a canvas dimension clears it. Resize only in the frame that repaints it.
+    layoutPending = true;
+    schedule();
   }
   function schedule() {
     if (!signal.aborted && !document.hidden) invalidate();
   }
   function render(time: number) {
+    if (layoutPending) measure();
+    if (!w || !h) return;
     const dt = Math.min(0.1, (time - oldTime) / 1000 || 0.016);
     oldTime = time;
     if (!paused) clock += dt;
@@ -455,6 +471,7 @@ export async function mountExperience(
   );
   const observer = new ResizeObserver(resize);
   observer.observe(viewer);
+  observer.observe(surface);
   signal.addEventListener(
     "abort",
     () => {
@@ -464,7 +481,9 @@ export async function mountExperience(
     },
     { once: true },
   );
-  resize();
+  // CSS follows the visible viewport even when the drawing buffer stays the same.
+  gl.domElement.style.removeProperty("width");
+  gl.domElement.style.removeProperty("height");
   const start = visiting
     ? 0
     : views.indexOf(args.get("view") === "market" ? "path" : (args.get("view") ?? ""));
@@ -476,9 +495,8 @@ export async function mountExperience(
       "reload"
   ) {
     scrollTo(0, distance() * ratioAt(stops[start]));
-    scroll();
   }
-  at = goal;
+  at = goal = progressAt(scrollY / distance());
   if (pendingStart && !location.hash && scrollY === 0) jump(1);
   if (start === 3 && !paused && !direct && !reduced.matches) post.trace();
   return render;

@@ -50,18 +50,21 @@ export function createWorld(gl: T.WebGLRenderer, tex: Textures) {
   const center = V(4.705, 2.844, 0);
   let lastScene: number | null = null,
     orient = true;
-  function resize(w: number, h: number) {
+  function resize(w: number, h: number, surfaceHeight: number) {
     const ratio = w / h;
     lastScene = null;
     orient = true;
     camera.aspect = ratio;
     camera.updateProjectionMatrix();
-    gl.setPixelRatio(Math.min(1.85, devicePixelRatio, 2020 / w, 1510 / h));
-    // Fiber sets inline dimensions at mount. Keep them in sync after rotations.
-    gl.setSize(w, h);
-    gl.getDrawingBufferSize(size);
-    post.resize(size.x, size.y, ratio < 0.85 ? 0 : 2);
-    water.resize(size.x, size.y);
+    // Keep the backing store at the large viewport size while mobile browser bars move.
+    // The camera and hit tests still use the visible height.
+    const dpr = Math.min(1.85, devicePixelRatio, 2020 / w, 1510 / surfaceHeight);
+    if (size.x !== Math.floor(w * dpr) || size.y !== Math.floor(surfaceHeight * dpr)) {
+      gl.setDrawingBufferSize(w, surfaceHeight, dpr);
+      gl.getDrawingBufferSize(size);
+      post.resize(size.x, size.y, w / surfaceHeight < 0.85 ? 0 : 2);
+      water.resize(size.x, size.y);
+    }
   }
   function draw({
     at,
