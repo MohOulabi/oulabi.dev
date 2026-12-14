@@ -1,7 +1,7 @@
-// Search: the page's structured data (one JSON-LD @graph, rendered in src/app/layout.tsx), built only from site.ts.
+// Search: the page's structured data (one JSON-LD @graph, rendered in src/app/page.tsx), built only from site.ts.
 // Server-only (the layout, the sitemap, robots, the manifest and the llms routes read it).
 
-import { career, cv, finePrint, names, projects, proof, record, seo, site, work } from "./site";
+import { career, cv, finePrint, names, projects, proof, seo, site, work } from "./site";
 
 /** An absolute URL on the site (metadataBase: site.url, overridable by NEXT_PUBLIC_SITE_URL). */
 export const abs = (path = "/") => new URL(path, site.url).href;
@@ -120,7 +120,10 @@ function person() {
 /** The ten platforms of the record, then the also-shipped ones: each a website his teams built (never his alone). */
 function selectedWork() {
   const named = projects.map((p) => ({
-    "@type": "WebSite",
+    "@type": p.source ? "SoftwareSourceCode" : "WebSite",
+    ...(p.source
+      ? { codeRepository: p.source, programmingLanguage: "TypeScript", author: ref(ID.person) }
+      : {}),
     name: p.name,
     url: p.url,
     description: `${p.line} His role: ${proof.role[p.slug]}.`,
@@ -137,7 +140,7 @@ function selectedWork() {
     "@type": "ItemList",
     "@id": ID.work,
     name: `${site.name}: platforms shipped`,
-    description: `${record.work.title.replace(/\.$/, "")}, then ${more.length} more ${record.work.more.toLowerCase()}.`,
+    description: work.title,
     numberOfItems: named.length + more.length,
     itemListElement: [...named, ...more].map((item, i) => ({
       "@type": "ListItem",

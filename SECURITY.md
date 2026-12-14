@@ -1,9 +1,7 @@
 # Security
 
-oulabi.dev is a static site: a Next.js static export served as files. It has no backend, no accounts and no forms,
-and it stores no visitor data on a server. What it remembers (the motion and sound choices, the volume, your star in
-the sky) stays in your own browser's local storage. Page views and performance are measured with Vercel Web Analytics
-and Speed Insights.
+oulabi.dev is a Next.js static export. It has no accounts, submission forms or application backend.
+Vercel builds include Web Analytics and Speed Insights. Sound starts when the visitor enables it.
 
 ## Reporting a vulnerability
 

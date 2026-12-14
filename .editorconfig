@@ -13,8 +13,8 @@ max_line_length = 100
 [*.md]
 trim_trailing_whitespace = false
 
-# Third-party data and served files are kept byte for byte
-[{data-src,public}/**]
+# Served files are kept byte for byte
+[public/**]
 trim_trailing_whitespace = unset
 insert_final_newline = unset
 max_line_length = unset

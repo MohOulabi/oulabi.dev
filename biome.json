@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!public", "!data-src", "!src/gl/world/inland.ts"]
+    "includes": ["**", "!public"]
   },
   "formatter": {
     "enabled": true,

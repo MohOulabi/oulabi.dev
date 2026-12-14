@@ -3,7 +3,6 @@ import { seo, site } from "@/content/site";
 
 export const dynamic = "force-static";
 
-/** The web app manifest: the night sky's ink, and the point of light (app/icon.svg) as the icon. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: site.name,
@@ -12,8 +11,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     scope: "/",
     display: "browser",
-    background_color: "#06070B",
-    theme_color: "#06070B",
+    background_color: "#103344",
+    theme_color: "#103344",
     lang: "en",
     dir: "ltr",
     icons: [

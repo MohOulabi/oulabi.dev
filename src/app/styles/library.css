@@ -1,0 +1,70 @@
+#library {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#library [hidden],
+#library[hidden],
+.clean #library :is(a, button) {
+  display: none !important;
+}
+#library :is(a, button) {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 0;
+  color: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: background 0.22s;
+}
+#library :is(#inkOrchard, #inkProject):is(:hover, :focus-visible) {
+  background: #d2781a19;
+  outline: 1px solid #9c50206e;
+  border-radius: 12%;
+}
+#library #contents a:focus-visible {
+  outline: 2px solid #a44424;
+}
+#nib {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  transform-origin: 5.8% 45.1%;
+  filter: drop-shadow(-6px 11px 9px #31170045);
+}
+#contents.compact {
+  position: absolute;
+  inset: auto 0 0;
+  background: linear-gradient(transparent, #0e1b28da 25%, #091c2ce8);
+  padding: 6vh 6vw 12vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+#library #contents.compact a {
+  position: static;
+  transform: none;
+  min-height: 42px;
+  width: auto !important;
+  height: auto !important;
+  color: white;
+  font:
+    italic 400 clamp(16px, 4.9vw, 24px) Field,
+    serif;
+  justify-content: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+@media (max-width: 660px) {
+  nav button {
+    min-width: unset;
+    font-size: min(3.1vw, 15px);
+  }
+  nav {
+    gap: 1.4vw;
+  }
+  #step {
+    margin-left: 0;
+  }
+}

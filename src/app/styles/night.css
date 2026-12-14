@@ -1,0 +1,45 @@
+.leaving :is(footer, #library, #foldout, #unfold) {
+  visibility: hidden;
+}
+#nightLine,
+.nightfall #skipWork {
+  display: none;
+}
+.nightfall canvas {
+  cursor: pointer;
+}
+
+.nightfall #nightLine {
+  display: block;
+  font: italic 400 min(4.1vw, 6.1vh, 86px) / 1.08 var(--type);
+  letter-spacing: -0.046em;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
+.nightfall #begin {
+  font: inherit;
+  letter-spacing: inherit;
+  min-height: 44px;
+  gap: 0.92em;
+  margin-top: 0.35em;
+}
+.nightfall #begin::before,
+.nightfall #begin::after {
+  content: "";
+  width: 2.86em;
+  height: 1px;
+  background: #ffdc9e;
+}
+.nightfall #begin:hover {
+  color: #ffe4ab;
+}
+@media (max-aspect-ratio: 4 / 5) {
+  .nightfall #nightLine {
+    font-size: min(8.1vw, 5.2dvh);
+    max-width: 90%;
+  }
+  .nightfall #opening {
+    bottom: 12%;
+  }
+}

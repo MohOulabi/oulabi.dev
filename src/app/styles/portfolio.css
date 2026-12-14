@@ -1,0 +1,157 @@
+#work {
+  background: linear-gradient(#fbfaf4, transparent 75vh);
+  padding: 0 var(--pad) 14vh;
+  position: relative;
+}
+.intro {
+  margin: auto;
+  max-width: 1090px;
+  text-align: center;
+  padding: 9vh 0 13vh;
+}
+.wheat {
+  width: clamp(108px, 10vw, 166px);
+  color: var(--red);
+}
+h2 {
+  font: 400 clamp(37px, 5.02vw, 92px) / 1.065 var(--type);
+  letter-spacing: -0.058em;
+  margin: 4vh auto;
+}
+h2 i {
+  color: var(--red);
+}
+.intro p {
+  max-width: 56ch;
+  margin: auto;
+}
+.entries {
+  max-width: 1280px;
+  margin: auto;
+}
+article,
+.row {
+  display: grid;
+  grid-template-columns: 43% 1fr;
+  align-items: start;
+}
+article,
+details {
+  border-top: 1px solid #15355159;
+}
+article {
+  padding: 8vh 0 9vh;
+}
+.label span,
+.links,
+.others,
+.social,
+.row {
+  font:
+    500 0.89rem / 1.55 Note,
+    sans-serif;
+  letter-spacing: -0.018em;
+}
+.label span {
+  color: var(--red);
+}
+h3,
+summary {
+  font: italic 400 clamp(33px, 4.4vw, 84px) / 1.1 var(--type);
+  letter-spacing: -0.06em;
+  margin-top: 0.17em;
+}
+h4 {
+  font: 400 clamp(24px, 2.43vw, 45px) / 1.1 var(--type);
+  letter-spacing: -0.04em;
+  max-width: 27ch;
+}
+.storyCopy p,
+.row p {
+  margin-top: 1em;
+  max-width: 54ch;
+}
+.links,
+.others,
+.social {
+  display: flex;
+  gap: 0.4em 2em;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.links {
+  color: var(--red);
+  margin-top: 1.3em;
+}
+details:last-child {
+  border-bottom: 1px solid #15355159;
+}
+summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(28px, 3.2vw, 57px);
+  padding: 0.52em 0;
+  margin: 0;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:after {
+  content: "+";
+  font:
+    300 0.79em Note,
+    sans-serif;
+  color: var(--red);
+}
+details[open] summary:after {
+  content: "−";
+}
+.others,
+.row {
+  margin: 1em auto 3em;
+}
+.row p {
+  font-weight: 400;
+}
+.row strong {
+  display: block;
+  margin-top: 0.6em;
+}
+#contact {
+  background: #102f48;
+  color: #fbfaf2;
+  padding: 14vh var(--pad) 5vh;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+#contact em {
+  font: italic 400 clamp(27px, 3.7vw, 89px) / 1.18 var(--type);
+  letter-spacing: -0.041em;
+}
+.email {
+  margin: 3vh 0 10vh;
+  font: 400 clamp(26px, 7.76vw, 165px) / 1.15 var(--type);
+  letter-spacing: -0.058em;
+  gap: 0.25em;
+}
+.email svg {
+  width: 0.65em;
+  stroke-width: 1.2;
+}
+.email:hover {
+  text-decoration-thickness: 2px;
+}
+.social {
+  border-top: 1px solid #ffffff55;
+  max-width: 1550px;
+  width: 100%;
+  gap: 1.8em;
+  padding-top: 4vh;
+}
+.social span {
+  margin-right: auto;
+  font: 500 1.6em serif;
+}
